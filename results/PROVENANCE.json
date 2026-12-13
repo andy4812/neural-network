@@ -1,0 +1,715 @@
+{
+  "scope": "Minimal grading submission; selected CSVs and executable sources copied byte-for-byte. Full logs, checkpoints, background documents and original full protocols remain in the complete project.",
+  "source_commit": "0bb6cad18d9aa545a9565a6368b3a20d8ffb467d",
+  "copied_files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "dab2979922ebf2537895af624576a4f4a2057cea9f3744a2381703f9cb7701bd"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "17e231ff14ff0db71171edfc026390e23ebbf5b16d9f6869695074689a0806aa"
+    },
+    {
+      "path": ".python-version",
+      "sha256": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc"
+    },
+    {
+      "path": "config.json",
+      "sha256": "1906c1ed537fea24e6e49ab92dc00f29704a88ea3c2a5a8ade731723a66e1091"
+    },
+    {
+      "path": "config_anchor.json",
+      "sha256": "a4e6277d2bdc54f7da2394cbd1abcbca34f266f21e8c35edaddc71988baaab97"
+    },
+    {
+      "path": "config_etth2.json",
+      "sha256": "b64d1050609fd52f8d82d9faea747b4856ad55b9f15c05dd7fec04336cb687bd"
+    },
+    {
+      "path": "config_experiment.json",
+      "sha256": "0fc5ee39c618742af7bf4df04965af495337a18cdca5e1c8f7f8ec3e67f07d5e"
+    },
+    {
+      "path": "forecasting/__init__.py",
+      "sha256": "a6846cb42448a0147f3c2049a4ac104e3aa48a3bad94b1657bf8323cdfccf6dc"
+    },
+    {
+      "path": "forecasting/anchor.py",
+      "sha256": "3298893c0ef045350bfa106f58db5f8ea700b20c27baced81aa370f17ab1451b"
+    },
+    {
+      "path": "forecasting/anchor_analysis.py",
+      "sha256": "f48a6135966477c89bcc480992191f829e752a86523af65d4aec427c15c20e35"
+    },
+    {
+      "path": "forecasting/anchor_training.py",
+      "sha256": "1ac2fb408ae49182118f7ad69f3b463cbaec814bc25bf4bdda67aa0dd3d8afc0"
+    },
+    {
+      "path": "forecasting/artifacts.py",
+      "sha256": "ca2c927c8c6aeedf004117a61ae2cf1050ecbb93d39772a890ca21328383f760"
+    },
+    {
+      "path": "forecasting/data.py",
+      "sha256": "b4180e9f44d8b9cfd189973a88431b2f270b1a220b9acc69aa3db26f2c5ce67c"
+    },
+    {
+      "path": "forecasting/distributions.py",
+      "sha256": "18a9bcc58c1a3cbbdcc83575bbabe8a32356bf6dd8974611261b3f97cdcaf97e"
+    },
+    {
+      "path": "forecasting/engine.py",
+      "sha256": "a33dbcd56d679919953d742bbe98aeb4cfc728253ecfa9df6f5c92252d3cbe44"
+    },
+    {
+      "path": "forecasting/etth2_analysis.py",
+      "sha256": "8f2981fc0da658d42563250f27fd55e7c27720be13b125dbd41692859eeb1d9a"
+    },
+    {
+      "path": "forecasting/etth2_data.py",
+      "sha256": "32d5f15d9c706df10760ff524e87e7b9a9f925cb01834c0b055d03596b842cbb"
+    },
+    {
+      "path": "forecasting/evaluation.py",
+      "sha256": "dde7fe72374cc683b04198191dfcb42869e91331457186b73c4ab634f45145cd"
+    },
+    {
+      "path": "forecasting/export.py",
+      "sha256": "7d71e7d6ca90b51b5d4a2f7727abf6997feaa93d39d46c9a137bdf16ec9ede70"
+    },
+    {
+      "path": "forecasting/losses.py",
+      "sha256": "3a2ee602a66f02a0d67725fd7fd4d6740dbcccc51018b14a8650c1edf782270b"
+    },
+    {
+      "path": "forecasting/metrics.py",
+      "sha256": "1750b1922854b86a41397c4c4275b47e02369444fb2acd3bcbc532214d41df50"
+    },
+    {
+      "path": "forecasting/models.py",
+      "sha256": "b93d4b854572dd9df24b95578bffc8ace01031e1f0e9e70461782a64a88ff207"
+    },
+    {
+      "path": "forecasting/plots.py",
+      "sha256": "af7bc6b108e3c4eab702e041dc71f7a7dde63acd0d1ee47f87b1ba223cd94206"
+    },
+    {
+      "path": "forecasting/training.py",
+      "sha256": "ebb6f0745377ef84949d94b207102f59e3b4c7cabffc060026fffd1b3f50236b"
+    },
+    {
+      "path": "forecasting/windows.py",
+      "sha256": "cac5eb25ef5ef5ee6c41976737b6a531cbcbc863673ffea19ef640645b7a094f"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "fd004ad180ee5bcd6ebdcbc30b7f1d0b1faca9b1adcf54c33f821d9b36ac0fb9"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "6d1c854d321f1d2971c7bb2f4a9621b537aa4485fca9e4666f7af682bcc17ded"
+    },
+    {
+      "path": "results/anchor_v1/comparison_h1_h24_h96.csv",
+      "sha256": "7c8abe560e2becbfd6331ed1dfa9f0059c108e27a8913f0af14f99e5464aed84"
+    },
+    {
+      "path": "results/anchor_v1/paired_block_bootstrap.csv",
+      "sha256": "d95363b72690891e1f3195c1dbe46c94dad29d82db49fd660344962575eeb55f"
+    },
+    {
+      "path": "results/etth2_v1/cross_dataset_comparison.csv",
+      "sha256": "064fd6b5c3d657f9c3f02fd1c6bc1d331a28f85ac0d75c0fa63b79d703a414da"
+    },
+    {
+      "path": "results/etth2_v1/paired_block_bootstrap.csv",
+      "sha256": "5130aa1af50c75f537de6a7ec7ea89ae212ac295be829b77bc6e489d7be52333"
+    },
+    {
+      "path": "results/etth2_v1/paired_seed_results.csv",
+      "sha256": "8cce4252761feda158aaad5b5de78a8fbd9d02d399b67da0f9b0c3e7f6f955b2"
+    },
+    {
+      "path": "results/etth2_v1/stability_by_dataset.csv",
+      "sha256": "bc7b0454ca738b7a43677fca6b3e6456203b8cd00ab6bbde1e898fe3cebc6800"
+    },
+    {
+      "path": "results/project_v1/main_results.csv",
+      "sha256": "2b95ca62c6d05494267728f1b68330d1deb9f4267273470b0075e7851e4cbbb3"
+    },
+    {
+      "path": "results/project_v1/metrics_by_run.csv",
+      "sha256": "04c7052f9bf5ced42359e6106112c24173d982fbcfc126c95b6e1b1db3af37fb"
+    },
+    {
+      "path": "results/project_v1/model_cost.csv",
+      "sha256": "5171d44d131a2587200caddbc9ad950405a976c5aa43b1aa6737abafdad0680c"
+    },
+    {
+      "path": "results/project_v1/paired_block_bootstrap.csv",
+      "sha256": "90473413e1ad459650dabf26a683334984ee5f4b859ff4c2f228f9147152b4ef"
+    },
+    {
+      "path": "results/project_v1/risk_retention.csv",
+      "sha256": "b3ef904af8e9924d5950e62620cf5a5f26a003d2273886f648ec4f1266bf1fe8"
+    },
+    {
+      "path": "run_anchor_experiment.py",
+      "sha256": "79933ca7034c868f0e9830bd42c666606156177e21639d133a9ab6446ace7ba3"
+    },
+    {
+      "path": "run_etth2_experiment.py",
+      "sha256": "3e14d2ffbad1cd9443cf0d4db5c07cb664458db18d670bd79c7b81e0c4e5c434"
+    },
+    {
+      "path": "run_experiment.py",
+      "sha256": "6213ac3da373d253db4f38bde78ad34bac1dc5f347ab7d9085a33e6717e83346"
+    },
+    {
+      "path": "run_smoke.py",
+      "sha256": "b28667fa08672ea55a106fb9ec230e2e6fd63979bde4881ce1b24f1c8ad569a8"
+    },
+    {
+      "path": "tests/test_anchor.py",
+      "sha256": "b993c957440fb68e659a7f1e77e4923acdaedd4a6dd88d12f039905a69bb8be9"
+    },
+    {
+      "path": "tests/test_anchor_analysis.py",
+      "sha256": "4041450d7301e905004df7e0e1d1d854ff33d4d36e4f0afcda0b16b672490a26"
+    },
+    {
+      "path": "tests/test_core.py",
+      "sha256": "d0c836e1c58625e0c759025bb9161fce83779564dad83fb300dfdcd44a1f2fd5"
+    },
+    {
+      "path": "tests/test_etth2.py",
+      "sha256": "c7e119637bcea798dff0e8d1f4ec068dd7406b906040a13ed7d14afe8f474d0a"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "sha256": "72fa66510ee3d4ba6fc32328deb2929d9a7e25c82a496cb065daf82e7157a6d0"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "sha256": "ea39efe4644a3ab0730cb3fe9c326ad7ea0d2e4f65dd464e46a8b96e48c576f2"
+    },
+    {
+      "path": "validate_data.py",
+      "sha256": "a17b7fe43a347a2e75269ebe5accfec6fb81239ca40ed5cc2bbe46785de6943f"
+    }
+  ],
+  "portable_protocol_snapshots": {
+    "project_v1": {
+      "created_utc": "2026-12-13T02:31:05.903001+00:00",
+      "config": {
+        "protocol_version": "proposal_v1",
+        "model": {
+          "input_length": 96,
+          "n_features": 7,
+          "horizon": 96,
+          "patch_length": 16,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2,
+          "dim_feedforward": 256,
+          "dropout": 0.1,
+          "variance_floor": 1e-06
+        },
+        "training": {
+          "batch_size": 64,
+          "max_epochs": 40,
+          "patience": 6,
+          "min_improvement": 1e-05,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "max_grad_norm": 1.0,
+          "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+          "shuffle_train_windows": true,
+          "deterministic_algorithms": true
+        },
+        "data": {
+          "stride": 1,
+          "require_pinned_sha256": true,
+          "volatility_history_hours": 24,
+          "volatility_training_quantile": 0.8
+        },
+        "repetitions": [
+          {
+            "repeat": 0,
+            "quantile_seed": 0,
+            "gaussian_member_seeds": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "repeat": 1,
+            "quantile_seed": 3,
+            "gaussian_member_seeds": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "repeat": 2,
+            "quantile_seed": 6,
+            "gaussian_member_seeds": [
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "evaluation": {
+          "report_horizons": [
+            1,
+            24,
+            96
+          ],
+          "ensemble_sizes": [
+            2,
+            3
+          ],
+          "retained_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "random_retention_repeats": 200,
+          "bootstrap_repeats": 500,
+          "bootstrap_block_hours": [
+            96,
+            168
+          ],
+          "analysis_seed": 2026,
+          "latency_batch_size": 64,
+          "latency_repeats": 20
+        }
+      },
+      "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+      "training_source_hashes": {
+        "forecasting/models.py": "b93d4b854572dd9df24b95578bffc8ace01031e1f0e9e70461782a64a88ff207",
+        "forecasting/losses.py": "3a2ee602a66f02a0d67725fd7fd4d6740dbcccc51018b14a8650c1edf782270b",
+        "forecasting/data.py": "b4180e9f44d8b9cfd189973a88431b2f270b1a220b9acc69aa3db26f2c5ce67c",
+        "forecasting/windows.py": "cac5eb25ef5ef5ee6c41976737b6a531cbcbc863673ffea19ef640645b7a094f",
+        "forecasting/training.py": "ebb6f0745377ef84949d94b207102f59e3b4c7cabffc060026fffd1b3f50236b",
+        "forecasting/export.py": "7d71e7d6ca90b51b5d4a2f7727abf6997feaa93d39d46c9a137bdf16ec9ede70",
+        "forecasting/distributions.py": "18a9bcc58c1a3cbbdcc83575bbabe8a32356bf6dd8974611261b3f97cdcaf97e",
+        "forecasting/metrics.py": "1750b1922854b86a41397c4c4275b47e02369444fb2acd3bcbc532214d41df50",
+        "forecasting/engine.py": "a33dbcd56d679919953d742bbe98aeb4cfc728253ecfa9df6f5c92252d3cbe44",
+        "forecasting/artifacts.py": "ca2c927c8c6aeedf004117a61ae2cf1050ecbb93d39772a890ca21328383f760",
+        "run_smoke.py": "b28667fa08672ea55a106fb9ec230e2e6fd63979bde4881ce1b24f1c8ad569a8",
+        "run_experiment.py": "6213ac3da373d253db4f38bde78ad34bac1dc5f347ab7d9085a33e6717e83346"
+      },
+      "source_documents_sha256": {
+        "ENM5310_Forecast_Uncertainty_Proposal.pdf": "90c55fd8f887464cdbad2431c9b649565822465b2762a5485b414567bd7e9cda",
+        "project要求.md": "fc8e663375093c5774049ad09adca39f57e5c4c9a078201a5f37c2f16a8cb556"
+      },
+      "device": "cpu",
+      "cpu_threads": 2,
+      "python_version": "3.12.14",
+      "torch_version": "2.15.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "planned_runs": [
+        {
+          "run_id": "Q_s0",
+          "kind": "quantile",
+          "seed": 0,
+          "repeat": 0
+        },
+        {
+          "run_id": "G_s0",
+          "kind": "gaussian",
+          "seed": 0,
+          "repeat": 0
+        },
+        {
+          "run_id": "G_s1",
+          "kind": "gaussian",
+          "seed": 1,
+          "repeat": 0
+        },
+        {
+          "run_id": "G_s2",
+          "kind": "gaussian",
+          "seed": 2,
+          "repeat": 0
+        },
+        {
+          "run_id": "Q_s3",
+          "kind": "quantile",
+          "seed": 3,
+          "repeat": 1
+        },
+        {
+          "run_id": "G_s3",
+          "kind": "gaussian",
+          "seed": 3,
+          "repeat": 1
+        },
+        {
+          "run_id": "G_s4",
+          "kind": "gaussian",
+          "seed": 4,
+          "repeat": 1
+        },
+        {
+          "run_id": "G_s5",
+          "kind": "gaussian",
+          "seed": 5,
+          "repeat": 1
+        },
+        {
+          "run_id": "Q_s6",
+          "kind": "quantile",
+          "seed": 6,
+          "repeat": 2
+        },
+        {
+          "run_id": "G_s6",
+          "kind": "gaussian",
+          "seed": 6,
+          "repeat": 2
+        },
+        {
+          "run_id": "G_s7",
+          "kind": "gaussian",
+          "seed": 7,
+          "repeat": 2
+        },
+        {
+          "run_id": "G_s8",
+          "kind": "gaussian",
+          "seed": 8,
+          "repeat": 2
+        }
+      ],
+      "primary_question": "At fixed h=1/24/96, do wider intervals identify larger absolute errors?",
+      "baseline": "24-hour seasonal naive point forecast; persistence is an additional point baseline",
+      "ablation": "Gaussian mixture size M=1/2/3; each repetition uses its first M members",
+      "test_policy": "No test inference until every planned fit completes; no test-based selection"
+    },
+    "anchor_v1": {
+      "created_utc": "2026-12-13T14:54:39.500841+00:00",
+      "experiment": {
+        "experiment_id": "last_value_anchor_v1",
+        "disclosure": "Exploratory follow-up designed after inspecting proposal_v1 test failures; this is not a fresh held-out confirmation.",
+        "reference_experiment": "runs/project_v1",
+        "variants": [
+          "absolute",
+          "output_anchor",
+          "relative_anchor"
+        ],
+        "preferred_variant_declared_before_training": "relative_anchor",
+        "seeds": [
+          0,
+          3,
+          6
+        ],
+        "report_horizons": [
+          1,
+          24,
+          96
+        ],
+        "primary_horizons": [
+          24,
+          96
+        ],
+        "primary_endpoints": [
+          "absolute_signed_bias",
+          "mae"
+        ],
+        "success_rule": "At BOTH h=24 and h=96, relative_anchor must reduce absolute signed bias and MAE vs absolute on validation; additionally report whether it beats persistence. Test results are descriptive replication on an already-inspected partition.",
+        "bootstrap_block_hours": [
+          96,
+          168
+        ],
+        "bootstrap_repeats": 500,
+        "analysis_seed": 20261213
+      },
+      "base_config": {
+        "protocol_version": "proposal_v1",
+        "model": {
+          "input_length": 96,
+          "n_features": 7,
+          "horizon": 96,
+          "patch_length": 16,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2,
+          "dim_feedforward": 256,
+          "dropout": 0.1,
+          "variance_floor": 1e-06
+        },
+        "training": {
+          "batch_size": 64,
+          "max_epochs": 40,
+          "patience": 6,
+          "min_improvement": 1e-05,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "max_grad_norm": 1.0,
+          "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+          "shuffle_train_windows": true,
+          "deterministic_algorithms": true
+        },
+        "data": {
+          "stride": 1,
+          "require_pinned_sha256": true,
+          "volatility_history_hours": 24,
+          "volatility_training_quantile": 0.8
+        },
+        "repetitions": [
+          {
+            "repeat": 0,
+            "quantile_seed": 0,
+            "gaussian_member_seeds": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "repeat": 1,
+            "quantile_seed": 3,
+            "gaussian_member_seeds": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "repeat": 2,
+            "quantile_seed": 6,
+            "gaussian_member_seeds": [
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "evaluation": {
+          "report_horizons": [
+            1,
+            24,
+            96
+          ],
+          "ensemble_sizes": [
+            2,
+            3
+          ],
+          "retained_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "random_retention_repeats": 200,
+          "bootstrap_repeats": 500,
+          "bootstrap_block_hours": [
+            96,
+            168
+          ],
+          "analysis_seed": 2026,
+          "latency_batch_size": 64,
+          "latency_repeats": 20
+        }
+      },
+      "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+      "source_hashes": {
+        "forecasting/models.py": "b93d4b854572dd9df24b95578bffc8ace01031e1f0e9e70461782a64a88ff207",
+        "forecasting/losses.py": "3a2ee602a66f02a0d67725fd7fd4d6740dbcccc51018b14a8650c1edf782270b",
+        "forecasting/data.py": "b4180e9f44d8b9cfd189973a88431b2f270b1a220b9acc69aa3db26f2c5ce67c",
+        "forecasting/windows.py": "cac5eb25ef5ef5ee6c41976737b6a531cbcbc863673ffea19ef640645b7a094f",
+        "forecasting/training.py": "ebb6f0745377ef84949d94b207102f59e3b4c7cabffc060026fffd1b3f50236b",
+        "forecasting/export.py": "7d71e7d6ca90b51b5d4a2f7727abf6997feaa93d39d46c9a137bdf16ec9ede70",
+        "forecasting/distributions.py": "18a9bcc58c1a3cbbdcc83575bbabe8a32356bf6dd8974611261b3f97cdcaf97e",
+        "forecasting/metrics.py": "1750b1922854b86a41397c4c4275b47e02369444fb2acd3bcbc532214d41df50",
+        "forecasting/engine.py": "a33dbcd56d679919953d742bbe98aeb4cfc728253ecfa9df6f5c92252d3cbe44",
+        "forecasting/artifacts.py": "ca2c927c8c6aeedf004117a61ae2cf1050ecbb93d39772a890ca21328383f760",
+        "run_smoke.py": "b28667fa08672ea55a106fb9ec230e2e6fd63979bde4881ce1b24f1c8ad569a8",
+        "forecasting/anchor.py": "3298893c0ef045350bfa106f58db5f8ea700b20c27baced81aa370f17ab1451b",
+        "forecasting/anchor_training.py": "1ac2fb408ae49182118f7ad69f3b463cbaec814bc25bf4bdda67aa0dd3d8afc0",
+        "run_anchor_experiment.py": "79933ca7034c868f0e9830bd42c666606156177e21639d133a9ab6446ace7ba3"
+      },
+      "reference_checkpoint_hashes": {
+        "fits/G_s0/best.pt": "284f61cabfa06b01c944562ce8ae9258785b47df2a256dd10b3dd53d3a7e03e3",
+        "fits/G_s3/best.pt": "0b028b576f6ae8a985eccae1b12fc2321062f4a33d784da756346bc889c2a377",
+        "fits/G_s6/best.pt": "cb6f0e1da91c81cf6b5a498d4f660d30ade14c0615338c9dee85f14a28be5464"
+      },
+      "reference_protocol_sha256": "1bc065644e4d49a311e469ab4bc3dd95f99ddac148bd45f28cc271e08a4ffae2",
+      "python_version": "3.12.14",
+      "torch_version": "2.15.0",
+      "device": "cpu",
+      "cpu_threads": 2,
+      "design": "Paired initial weights and batch shuffles; same Gaussian NLL, architecture, budget and validation checkpoint rule",
+      "exploratory_post_test": true,
+      "test_policy": "All nine fits and original-control validation replay must pass before new test inference"
+    },
+    "etth2_v1": {
+      "created_utc": "2026-12-13T16:03:07.023440+00:00",
+      "dataset": "ETTh2",
+      "experiment": {
+        "experiment_id": "ETTh2_fixed_anchor_replication_v1",
+        "dataset": "ETTh2",
+        "reference_protocol": "runs/anchor_v1/protocol.json",
+        "etth1_results": "runs/anchor_v1",
+        "variants": [
+          "absolute",
+          "relative_anchor"
+        ],
+        "seeds": [
+          0,
+          3,
+          6
+        ],
+        "report_horizons": [
+          1,
+          24,
+          96
+        ],
+        "primary_horizons": [
+          24,
+          96
+        ],
+        "primary_endpoints": [
+          "absolute_signed_bias",
+          "mae"
+        ],
+        "bootstrap_block_hours": [
+          96,
+          168
+        ],
+        "bootstrap_repeats": 500,
+        "analysis_seed": 20261213,
+        "stability_rule": "For BOTH primary horizons, relative_anchor must lower MAE AND absolute signed bias vs absolute in EVERY paired seed; report seed counts, mean changes, conditional block intervals and persistence separately even when the rule fails.",
+        "evaluation_type": "Same fixed method independently trained on each dataset; not zero-shot ETTh1-to-ETTh2 weight transfer.",
+        "test_policy": "No ETTh2 test inference until all six fits complete. ETTh1-selected design and all hyperparameters stay fixed, including validation interval-score checkpoint selection. No adaptation after viewing ETTh2 results."
+      },
+      "base_config": {
+        "protocol_version": "proposal_v1",
+        "model": {
+          "input_length": 96,
+          "n_features": 7,
+          "horizon": 96,
+          "patch_length": 16,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2,
+          "dim_feedforward": 256,
+          "dropout": 0.1,
+          "variance_floor": 1e-06
+        },
+        "training": {
+          "batch_size": 64,
+          "max_epochs": 40,
+          "patience": 6,
+          "min_improvement": 1e-05,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "max_grad_norm": 1.0,
+          "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+          "shuffle_train_windows": true,
+          "deterministic_algorithms": true
+        },
+        "data": {
+          "stride": 1,
+          "require_pinned_sha256": true,
+          "volatility_history_hours": 24,
+          "volatility_training_quantile": 0.8
+        },
+        "repetitions": [
+          {
+            "repeat": 0,
+            "quantile_seed": 0,
+            "gaussian_member_seeds": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "repeat": 1,
+            "quantile_seed": 3,
+            "gaussian_member_seeds": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "repeat": 2,
+            "quantile_seed": 6,
+            "gaussian_member_seeds": [
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "evaluation": {
+          "report_horizons": [
+            1,
+            24,
+            96
+          ],
+          "ensemble_sizes": [
+            2,
+            3
+          ],
+          "retained_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "random_retention_repeats": 200,
+          "bootstrap_repeats": 500,
+          "bootstrap_block_hours": [
+            96,
+            168
+          ],
+          "analysis_seed": 2026,
+          "latency_batch_size": 64,
+          "latency_repeats": 20
+        }
+      },
+      "source_hashes": {
+        "forecasting/models.py": "b93d4b854572dd9df24b95578bffc8ace01031e1f0e9e70461782a64a88ff207",
+        "forecasting/losses.py": "3a2ee602a66f02a0d67725fd7fd4d6740dbcccc51018b14a8650c1edf782270b",
+        "forecasting/data.py": "b4180e9f44d8b9cfd189973a88431b2f270b1a220b9acc69aa3db26f2c5ce67c",
+        "forecasting/windows.py": "cac5eb25ef5ef5ee6c41976737b6a531cbcbc863673ffea19ef640645b7a094f",
+        "forecasting/training.py": "ebb6f0745377ef84949d94b207102f59e3b4c7cabffc060026fffd1b3f50236b",
+        "forecasting/export.py": "7d71e7d6ca90b51b5d4a2f7727abf6997feaa93d39d46c9a137bdf16ec9ede70",
+        "forecasting/distributions.py": "18a9bcc58c1a3cbbdcc83575bbabe8a32356bf6dd8974611261b3f97cdcaf97e",
+        "forecasting/metrics.py": "1750b1922854b86a41397c4c4275b47e02369444fb2acd3bcbc532214d41df50",
+        "forecasting/engine.py": "a33dbcd56d679919953d742bbe98aeb4cfc728253ecfa9df6f5c92252d3cbe44",
+        "forecasting/artifacts.py": "ca2c927c8c6aeedf004117a61ae2cf1050ecbb93d39772a890ca21328383f760",
+        "run_smoke.py": "b28667fa08672ea55a106fb9ec230e2e6fd63979bde4881ce1b24f1c8ad569a8",
+        "forecasting/anchor.py": "3298893c0ef045350bfa106f58db5f8ea700b20c27baced81aa370f17ab1451b",
+        "forecasting/anchor_training.py": "1ac2fb408ae49182118f7ad69f3b463cbaec814bc25bf4bdda67aa0dd3d8afc0",
+        "run_anchor_experiment.py": "79933ca7034c868f0e9830bd42c666606156177e21639d133a9ab6446ace7ba3",
+        "forecasting/etth2_data.py": "32d5f15d9c706df10760ff524e87e7b9a9f925cb01834c0b055d03596b842cbb",
+        "run_etth2_experiment.py": "3e14d2ffbad1cd9443cf0d4db5c07cb664458db18d670bd79c7b81e0c4e5c434"
+      },
+      "data_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+      "reference_protocol": "runs/anchor_v1/protocol.json",
+      "reference_protocol_sha256": "c46832e8fa8ebbe5a6e317777b81a04faa9a8b879608fadf839026ffe7e7e486",
+      "model_training_settings_unchanged": true,
+      "ETTh1_weights_transferred": false,
+      "scaler_fit": "ETTh2_training_timestamps_only",
+      "ETTh2_test_used_for_design_or_selection": false,
+      "python_version": "3.12.14",
+      "torch_version": "2.15.0",
+      "device": "cpu",
+      "cpu_threads": 2
+    }
+  }
+}

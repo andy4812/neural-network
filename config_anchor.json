@@ -1,0 +1,15 @@
+{
+  "experiment_id": "last_value_anchor_v1",
+  "disclosure": "Exploratory follow-up designed after inspecting proposal_v1 test failures; this is not a fresh held-out confirmation.",
+  "reference_experiment": "runs/project_v1",
+  "variants": ["absolute", "output_anchor", "relative_anchor"],
+  "preferred_variant_declared_before_training": "relative_anchor",
+  "seeds": [0, 3, 6],
+  "report_horizons": [1, 24, 96],
+  "primary_horizons": [24, 96],
+  "primary_endpoints": ["absolute_signed_bias", "mae"],
+  "success_rule": "At BOTH h=24 and h=96, relative_anchor must reduce absolute signed bias and MAE vs absolute on validation; additionally report whether it beats persistence. Test results are descriptive replication on an already-inspected partition.",
+  "bootstrap_block_hours": [96, 168],
+  "bootstrap_repeats": 500,
+  "analysis_seed": 20261213
+}

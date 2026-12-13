@@ -1,0 +1,17 @@
+{
+  "experiment_id": "ETTh2_fixed_anchor_replication_v1",
+  "dataset": "ETTh2",
+  "reference_protocol": "runs/anchor_v1/protocol.json",
+  "etth1_results": "runs/anchor_v1",
+  "variants": ["absolute", "relative_anchor"],
+  "seeds": [0, 3, 6],
+  "report_horizons": [1, 24, 96],
+  "primary_horizons": [24, 96],
+  "primary_endpoints": ["absolute_signed_bias", "mae"],
+  "bootstrap_block_hours": [96, 168],
+  "bootstrap_repeats": 500,
+  "analysis_seed": 20261213,
+  "stability_rule": "For BOTH primary horizons, relative_anchor must lower MAE AND absolute signed bias vs absolute in EVERY paired seed; report seed counts, mean changes, conditional block intervals and persistence separately even when the rule fails.",
+  "evaluation_type": "Same fixed method independently trained on each dataset; not zero-shot ETTh1-to-ETTh2 weight transfer.",
+  "test_policy": "No ETTh2 test inference until all six fits complete. ETTh1-selected design and all hyperparameters stay fixed, including validation interval-score checkpoint selection. No adaptation after viewing ETTh2 results."
+}

@@ -1,0 +1,49 @@
+{
+  "protocol_version": "proposal_v1",
+  "model": {
+    "input_length": 96,
+    "n_features": 7,
+    "horizon": 96,
+    "patch_length": 16,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.1,
+    "variance_floor": 0.000001
+  },
+  "training": {
+    "batch_size": 64,
+    "max_epochs": 40,
+    "patience": 6,
+    "min_improvement": 0.00001,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_grad_norm": 1.0,
+    "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+    "shuffle_train_windows": true,
+    "deterministic_algorithms": true
+  },
+  "data": {
+    "stride": 1,
+    "require_pinned_sha256": true,
+    "volatility_history_hours": 24,
+    "volatility_training_quantile": 0.8
+  },
+  "repetitions": [
+    {"repeat": 0, "quantile_seed": 0, "gaussian_member_seeds": [0, 1, 2]},
+    {"repeat": 1, "quantile_seed": 3, "gaussian_member_seeds": [3, 4, 5]},
+    {"repeat": 2, "quantile_seed": 6, "gaussian_member_seeds": [6, 7, 8]}
+  ],
+  "evaluation": {
+    "report_horizons": [1, 24, 96],
+    "ensemble_sizes": [2, 3],
+    "retained_fractions": [0.2, 0.4, 0.6, 0.8, 1.0],
+    "random_retention_repeats": 200,
+    "bootstrap_repeats": 500,
+    "bootstrap_block_hours": [96, 168],
+    "analysis_seed": 2026,
+    "latency_batch_size": 64,
+    "latency_repeats": 20
+  }
+}
