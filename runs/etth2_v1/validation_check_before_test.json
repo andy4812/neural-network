@@ -1,0 +1,27 @@
+{
+  "split": "validation",
+  "preferred_variant": "relative_anchor",
+  "horizons": [
+    {
+      "horizon": 24,
+      "absolute_bias_reduced": true,
+      "mae_reduced_vs_original": true,
+      "mae_lower_than_persistence": false,
+      "candidate_signed_bias": 6.086380400520587,
+      "candidate_mae": 6.459418973948407
+    },
+    {
+      "horizon": 96,
+      "absolute_bias_reduced": false,
+      "mae_reduced_vs_original": true,
+      "mae_lower_than_persistence": false,
+      "candidate_signed_bias": 12.259098803264697,
+      "candidate_mae": 12.56281959962034
+    }
+  ],
+  "passes_primary_rule_vs_original": false,
+  "beats_persistence_at_both_primary_horizons": false,
+  "recorded_utc": "2026-12-13T22:40:44.082367+00:00",
+  "ETTh2_test_inference_started": false,
+  "no_model_or_hyperparameter_changes_follow_this_check": true
+}

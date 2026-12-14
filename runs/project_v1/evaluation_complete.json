@@ -1,0 +1,29 @@
+{
+  "completed_utc": "2026-12-13T22:25:55.919399+00:00",
+  "status": "complete",
+  "test_origins": 3389,
+  "independent_training_repetitions": 3,
+  "variants": 12,
+  "all_test_predictions_finite": true,
+  "prediction_export_horizons": [
+    1,
+    24,
+    96
+  ],
+  "full_96_horizon_archives": "predictions",
+  "analysis_source_hashes": {
+    "evaluation.py": "b337690470059d36846be8f78a495a288667c9a55fb451b415e8cab2da110cd2",
+    "plots.py": "4e5a728dc6353a3cfce0407cf1dc2ca0b874a7a9ae6cb9772655f1b58d2c28b2",
+    "metrics.py": "d7ce4a3644b18271497a68b09b023db79d55f08877221307cca99063dfa090e7",
+    "distributions.py": "9e980a0a0706216d19023e36d35a0cb42824fb17c2afb6f582e6f743c661ab93"
+  },
+  "limitations": [
+    "single ETTh1 sensor record",
+    "custom chronological 60/20/20 split",
+    "overlapping and nonstationary time-series windows",
+    "seed SD is not a future-data confidence interval",
+    "time-block intervals condition on these fits and depend on block choice",
+    "historical volatility does not label every future shock",
+    "ensemble disagreement is not exact Bayesian epistemic variance"
+  ]
+}

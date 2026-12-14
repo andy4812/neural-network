@@ -1,0 +1,16 @@
+* text=auto
+
+# The two pinned downloads use LF. Frozen training source hashes use CRLF.
+data/ETTh*.csv text eol=lf
+forecasting/*.py text eol=crlf
+/run_*.py text eol=crlf
+
+# Preserve the exact bytes of completed experiments and historical references.
+runs/** -text whitespace=cr-at-eol
+archive/results/teammate/** -text whitespace=cr-at-eol
+results/*.csv text eol=crlf
+*.npz binary
+*.pt binary
+*.gz binary
+*.png binary
+*.pdf binary

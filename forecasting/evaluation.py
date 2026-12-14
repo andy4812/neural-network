@@ -329,7 +329,7 @@ def evaluate_experiment(output: Path, data: ETTh1Data, config: dict, device: tor
     _export_report_horizons(output/"predictions_test_h1_h24_h96.csv.gz", data, dataset,
                             variants, baselines, evaluation["report_horizons"])
     case = _case_record(dataset, variants)
-    write_json(output/"case_study.json", case)
+    write_json(output/"etth1_interval_miss_summary.json", case)
     _latex_tables(output, main, costs)
     from .plots import make_figures
     make_figures(output, data, config, summary, retention, variants, dataset, case)

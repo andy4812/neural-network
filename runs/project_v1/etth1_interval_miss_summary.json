@@ -1,0 +1,40 @@
+{
+  "selection_rule": "earliest high-historical-volatility M=3 interval miss at h=24 in repetition 0",
+  "representative_claim": false,
+  "origin_index": 756,
+  "origin_id": 14691,
+  "origin_time": "2018-03-05 03:00:00",
+  "horizon": 24,
+  "regime": "high",
+  "subgroup_origins": 120,
+  "subgroup_misses": 41,
+  "subgroup_coverage90": 0.6583333333333333,
+  "y_true": 1.8990000486373901,
+  "methods_same_origin_repeat0": [
+    {
+      "method": "quantile",
+      "q05": 2.7335987091064453,
+      "q50": 6.391409873962402,
+      "q95": 9.148404121398926
+    },
+    {
+      "method": "gaussian_single",
+      "q05": 2.9274349212646484,
+      "q50": 5.979418754577637,
+      "q95": 9.031402587890625
+    },
+    {
+      "method": "gaussian_ensemble_m2",
+      "q05": 3.4473304240768003,
+      "q50": 7.2164749561421875,
+      "q95": 12.00644381257586
+    },
+    {
+      "method": "gaussian_ensemble_m3",
+      "q05": 3.004038682915247,
+      "q50": 6.491112262536951,
+      "q95": 11.418766616408039
+    }
+  ],
+  "interpretation": "Outcome-selected illustrative miss; quantify all subgroup misses; no causal explanation asserted"
+}

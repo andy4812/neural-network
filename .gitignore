@@ -1,0 +1,27 @@
+/.venv/
+/.cache/
+/.eval-*/
+/.pytest_cache/
+/.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.part
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
+
+# Only the historical comparison and its original reference tables travel with Git.
+/archive/*
+!/archive/README.md
+!/archive/codes/
+/archive/codes/*
+!/archive/codes/compare_reproduction.py
+!/archive/results/
+/archive/results/*
+!/archive/results/teammate/
+
+# Retain the selected fits and handoff exports, not interrupted training attempts.
+/runs/*/interrupted_attempts/
+/runs/*/figures/
+/runs/*/tables/

@@ -1,0 +1,191 @@
+{
+  "created_utc": "2026-12-13T22:20:15.216699+00:00",
+  "config": {
+    "protocol_version": "proposal_v1",
+    "model": {
+      "input_length": 96,
+      "n_features": 7,
+      "horizon": 96,
+      "patch_length": 16,
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 2,
+      "dim_feedforward": 256,
+      "dropout": 0.1,
+      "variance_floor": 1e-06
+    },
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 40,
+      "patience": 6,
+      "min_improvement": 1e-05,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_grad_norm": 1.0,
+      "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+      "shuffle_train_windows": true,
+      "deterministic_algorithms": true
+    },
+    "data": {
+      "stride": 1,
+      "require_pinned_sha256": true,
+      "volatility_history_hours": 24,
+      "volatility_training_quantile": 0.8
+    },
+    "repetitions": [
+      {
+        "repeat": 0,
+        "quantile_seed": 0,
+        "gaussian_member_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "repeat": 1,
+        "quantile_seed": 3,
+        "gaussian_member_seeds": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "repeat": 2,
+        "quantile_seed": 6,
+        "gaussian_member_seeds": [
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "evaluation": {
+      "report_horizons": [
+        1,
+        24,
+        96
+      ],
+      "ensemble_sizes": [
+        2,
+        3
+      ],
+      "retained_fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "random_retention_repeats": 200,
+      "bootstrap_repeats": 500,
+      "bootstrap_block_hours": [
+        96,
+        168
+      ],
+      "analysis_seed": 2026,
+      "latency_batch_size": 64,
+      "latency_repeats": 20
+    }
+  },
+  "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "training_source_hashes": {
+    "forecasting/models.py": "0ee2451f9ca9c8f1ecbc4e9f95fadcf248f8c4d1d13b29ed6fcf504c4b43835f",
+    "forecasting/losses.py": "f3ae7a5dc9ebc1427f4994b760105f4bd3b76245356b11bb4b5922c5c8d04f9f",
+    "forecasting/data.py": "7a168d841eb8bb14895b8569c90ed903edf3b1aa701f48418b2209cbfe418c51",
+    "forecasting/windows.py": "a902bb4900b9188216bf9675a1e1f63c5ff701190a9c58b3cb527dcc4ef0649e",
+    "forecasting/training.py": "2197fc47af5f3ba52515891d941c47f9528f8a7fe55c92984233f02ee2c387fd",
+    "forecasting/export.py": "b4f565676ae713599383fc15baa6939a858860c136f6fa8e59e36f2e88c96190",
+    "forecasting/distributions.py": "9e980a0a0706216d19023e36d35a0cb42824fb17c2afb6f582e6f743c661ab93",
+    "forecasting/metrics.py": "d7ce4a3644b18271497a68b09b023db79d55f08877221307cca99063dfa090e7",
+    "forecasting/engine.py": "64f62b176c6042cf04718d4a6ea7484419574b23d57449d1cd54484cc84721fb",
+    "forecasting/artifacts.py": "4c8acbe6f60a67606347cf06977b1cf975d0a8d96b351fe4c00bc7a784626291",
+    "run_smoke.py": "667219b4c75404e4203680e022e7be31a047642b17b0a3004838a8ceefa74422",
+    "run_experiment.py": "7e90929b05b9f52632c4134afa62403180261814eb0d515366489ce888cf6a61"
+  },
+  "source_documents_sha256": {},
+  "device": "cpu",
+  "cpu_threads": 2,
+  "python_version": "3.13.0",
+  "torch_version": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "planned_runs": [
+    {
+      "run_id": "Q_s0",
+      "kind": "quantile",
+      "seed": 0,
+      "repeat": 0
+    },
+    {
+      "run_id": "G_s0",
+      "kind": "gaussian",
+      "seed": 0,
+      "repeat": 0
+    },
+    {
+      "run_id": "G_s1",
+      "kind": "gaussian",
+      "seed": 1,
+      "repeat": 0
+    },
+    {
+      "run_id": "G_s2",
+      "kind": "gaussian",
+      "seed": 2,
+      "repeat": 0
+    },
+    {
+      "run_id": "Q_s3",
+      "kind": "quantile",
+      "seed": 3,
+      "repeat": 1
+    },
+    {
+      "run_id": "G_s3",
+      "kind": "gaussian",
+      "seed": 3,
+      "repeat": 1
+    },
+    {
+      "run_id": "G_s4",
+      "kind": "gaussian",
+      "seed": 4,
+      "repeat": 1
+    },
+    {
+      "run_id": "G_s5",
+      "kind": "gaussian",
+      "seed": 5,
+      "repeat": 1
+    },
+    {
+      "run_id": "Q_s6",
+      "kind": "quantile",
+      "seed": 6,
+      "repeat": 2
+    },
+    {
+      "run_id": "G_s6",
+      "kind": "gaussian",
+      "seed": 6,
+      "repeat": 2
+    },
+    {
+      "run_id": "G_s7",
+      "kind": "gaussian",
+      "seed": 7,
+      "repeat": 2
+    },
+    {
+      "run_id": "G_s8",
+      "kind": "gaussian",
+      "seed": 8,
+      "repeat": 2
+    }
+  ],
+  "primary_question": "At fixed h=1/24/96, do wider intervals identify larger absolute errors?",
+  "baseline": "24-hour seasonal naive point forecast; persistence is an additional point baseline",
+  "ablation": "Gaussian mixture size M=1/2/3; each repetition uses its first M members",
+  "test_policy": "No test inference until every planned fit completes; no test-based selection"
+}

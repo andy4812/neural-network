@@ -1,0 +1,159 @@
+{
+  "created_utc": "2026-12-13T22:38:44.175967+00:00",
+  "dataset": "ETTh2",
+  "experiment": {
+    "experiment_id": "ETTh2_fixed_anchor_replication_v1",
+    "dataset": "ETTh2",
+    "reference_protocol": "runs/anchor_v1/protocol.json",
+    "etth1_results": "runs/anchor_v1",
+    "variants": [
+      "absolute",
+      "relative_anchor"
+    ],
+    "seeds": [
+      0,
+      3,
+      6
+    ],
+    "report_horizons": [
+      1,
+      24,
+      96
+    ],
+    "primary_horizons": [
+      24,
+      96
+    ],
+    "primary_endpoints": [
+      "absolute_signed_bias",
+      "mae"
+    ],
+    "bootstrap_block_hours": [
+      96,
+      168
+    ],
+    "bootstrap_repeats": 500,
+    "analysis_seed": 20261213,
+    "stability_rule": "For BOTH primary horizons, relative_anchor must lower MAE AND absolute signed bias vs absolute in EVERY paired seed; report seed counts, mean changes, conditional block intervals and persistence separately even when the rule fails.",
+    "evaluation_type": "Same fixed method independently trained on each dataset; not zero-shot ETTh1-to-ETTh2 weight transfer.",
+    "test_policy": "No ETTh2 test inference until all six fits complete. ETTh1-selected design and all hyperparameters stay fixed, including validation interval-score checkpoint selection. No adaptation after viewing ETTh2 results."
+  },
+  "base_config": {
+    "protocol_version": "proposal_v1",
+    "model": {
+      "input_length": 96,
+      "n_features": 7,
+      "horizon": 96,
+      "patch_length": 16,
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 2,
+      "dim_feedforward": 256,
+      "dropout": 0.1,
+      "variance_floor": 1e-06
+    },
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 40,
+      "patience": 6,
+      "min_improvement": 1e-05,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_grad_norm": 1.0,
+      "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+      "shuffle_train_windows": true,
+      "deterministic_algorithms": true
+    },
+    "data": {
+      "stride": 1,
+      "require_pinned_sha256": true,
+      "volatility_history_hours": 24,
+      "volatility_training_quantile": 0.8
+    },
+    "repetitions": [
+      {
+        "repeat": 0,
+        "quantile_seed": 0,
+        "gaussian_member_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "repeat": 1,
+        "quantile_seed": 3,
+        "gaussian_member_seeds": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "repeat": 2,
+        "quantile_seed": 6,
+        "gaussian_member_seeds": [
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "evaluation": {
+      "report_horizons": [
+        1,
+        24,
+        96
+      ],
+      "ensemble_sizes": [
+        2,
+        3
+      ],
+      "retained_fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "random_retention_repeats": 200,
+      "bootstrap_repeats": 500,
+      "bootstrap_block_hours": [
+        96,
+        168
+      ],
+      "analysis_seed": 2026,
+      "latency_batch_size": 64,
+      "latency_repeats": 20
+    }
+  },
+  "source_hashes": {
+    "forecasting/models.py": "0ee2451f9ca9c8f1ecbc4e9f95fadcf248f8c4d1d13b29ed6fcf504c4b43835f",
+    "forecasting/losses.py": "f3ae7a5dc9ebc1427f4994b760105f4bd3b76245356b11bb4b5922c5c8d04f9f",
+    "forecasting/data.py": "7a168d841eb8bb14895b8569c90ed903edf3b1aa701f48418b2209cbfe418c51",
+    "forecasting/windows.py": "a902bb4900b9188216bf9675a1e1f63c5ff701190a9c58b3cb527dcc4ef0649e",
+    "forecasting/training.py": "2197fc47af5f3ba52515891d941c47f9528f8a7fe55c92984233f02ee2c387fd",
+    "forecasting/export.py": "b4f565676ae713599383fc15baa6939a858860c136f6fa8e59e36f2e88c96190",
+    "forecasting/distributions.py": "9e980a0a0706216d19023e36d35a0cb42824fb17c2afb6f582e6f743c661ab93",
+    "forecasting/metrics.py": "d7ce4a3644b18271497a68b09b023db79d55f08877221307cca99063dfa090e7",
+    "forecasting/engine.py": "64f62b176c6042cf04718d4a6ea7484419574b23d57449d1cd54484cc84721fb",
+    "forecasting/artifacts.py": "4c8acbe6f60a67606347cf06977b1cf975d0a8d96b351fe4c00bc7a784626291",
+    "run_smoke.py": "667219b4c75404e4203680e022e7be31a047642b17b0a3004838a8ceefa74422",
+    "forecasting/anchor.py": "26b36fd2bd3f4daf8983ac89a49121f6c06c0b2b49e33c5dbae747082a2ab443",
+    "forecasting/anchor_training.py": "f74d36367f2d30b9ffd705e136695f4f2b8326a31fbe861a2b132c3d533e9252",
+    "run_anchor_experiment.py": "c80136411cf1893d948a7a78269fa1c03b33582cbf46ab463b01fc5b97f198e2",
+    "forecasting/etth2_data.py": "07cc5ca5526880f8fdc98781101466d31c8b7b37bfb43037d85f4fb67969b417",
+    "run_etth2_experiment.py": "3d4d05503be17dd9255a9d8438b71d71b81f651bfb592987f05a6216f10dae4d"
+  },
+  "data_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "reference_protocol": "C:\\Users\\Tianyu\\eclipse-workspace\\neural-net-5310\\neural-network\\runs\\anchor_v1\\protocol.json",
+  "reference_protocol_sha256": "388cfb009e0d84f6f75de9b4c99cd07eafb7900982e795dd5ac2bdba3d1c1bc4",
+  "model_training_settings_unchanged": true,
+  "ETTh1_weights_transferred": false,
+  "scaler_fit": "ETTh2_training_timestamps_only",
+  "ETTh2_test_used_for_design_or_selection": false,
+  "python_version": "3.13.0",
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "cpu_threads": 2
+}

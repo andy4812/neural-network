@@ -1,0 +1,4 @@
+seed,original_best_epoch,replay_best_epoch,max_validation_quantile_difference,identical_initial_weights_across_variants
+0,11,11,0.0,True
+3,7,7,0.0,True
+6,6,6,0.0,True

@@ -11,7 +11,7 @@ from forecasting.anchor_analysis import bias_metric_rows, paired_bias_bootstrap,
 from forecasting.anchor_training import fit_anchor
 from forecasting.data import ETTh1Data
 from forecasting.training import fit_model
-from test_pipeline import fixture_csv
+from tests.test_pipeline import fixture_csv
 
 
 class AnchorAnalysisTests(unittest.TestCase):

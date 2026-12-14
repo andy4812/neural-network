@@ -1,88 +1,77 @@
-# Knowing When Forecasts Are Unreliable
+﻿# When do forecast intervals identify unreliable predictions?
 
-**ENM 5310 final project — Transformer forecasting, prediction intervals, and failure analysis**
+**ENM 5310 · Hourly oil-temperature forecasting with small Transformers**
 
-## Research question and findings
+The three-member ensemble's narrowest 20% of intervals identified smaller errors at one hour. At 24 and 96 hours, selecting the narrowest intervals increased mean absolute error compared with random selection. All figures and tables here use the completed local ETTh1 and ETTh2 experiments.
 
-At a fixed forecast horizon, **do wider prediction intervals identify forecasts with larger errors?** We compare direct quantile prediction with Gaussian deep ensembles, diagnose long-horizon bias, and test a parameter-free last-observation anchor on a second dataset.
+[Read the evaluation](results/forecast_evaluation.md) · [Compare methods](results/etth1_model_comparison.csv) · [View the architecture](figures/architecture.pdf)
 
-![Measured results](figures/overview.png)
+![Forecast uncertainty and anchor results](figures/overview.png)
 
-The original ETTh1 three-member ensemble achieves 96.7%, 71.5%, and 61.4% coverage at 1/24/96 hours for nominal 90% intervals. Retaining the narrowest 20% of its intervals reduces error at 1h but increases error at 24/96h relative to random retention. Bias repair improves ETTh1 accuracy, but its long-horizon MAE improvement does not consistently replicate on ETTh2.
+## Presentation guide
 
-The figure shows means, not confidence intervals. Panels A/B concern the original ETTh1 ensemble; C compares the anchor with the original single Gaussian; D shows all three paired ETTh2 seeds. Dashed lines in A/D denote nominal 90% coverage/persistence respectively. Source CSVs and the plot generator are included.
-
-## Method and code guide
-
-Input: 96 observed hours × 7 variables; output: the next 96 hourly oil temperatures (OT).
-Six non-overlapping 16-hour patches are projected to width 64, followed by two pre-LN Transformer encoder blocks (4 attention heads, FFN 256, GELU, dropout 0.1), flattening, and a probabilistic head. Attention operates on historical tokens only. Standard attention blocks use PyTorch's implementation. Channels mix within patches; this is not a full channel-independent PatchTST reproduction. See the [architecture diagram](figures/architecture.pdf).
-
-| Implementation | Purpose |
+| Question | Evidence |
 |---|---|
-| [models.py](forecasting/models.py) | Patch Transformer; separately trained ordered quantile and Gaussian heads |
-| [losses.py](forecasting/losses.py) | Quantile pinball loss and Gaussian negative log-likelihood |
-| [distributions.py](forecasting/distributions.py) | Equal-weight Gaussian mixtures; float64 CDF inversion for quantiles |
-| [anchor.py](forecasting/anchor.py) | Original, output-only anchor and relative-history anchor variants |
-| [data.py](forecasting/data.py), [windows.py](forecasting/windows.py) | Train-only scaling, chronological windows, historical volatility and leakage checks |
-| [evaluation.py](forecasting/evaluation.py), [metrics.py](forecasting/metrics.py) | Baselines, interval quality, retention and paired block bootstrap |
-| [tests/](tests/) | Shape, objective, leakage, mixture, checkpoint and pipeline checks |
+| How accurately do we forecast OT? | [Test results](results/etth1_model_comparison.csv) and [seasonal baseline by volatility](results/etth1_seasonal_scores.csv) |
+| Can we rank forecasts by uncertainty? | [Retention curves](figures/etth1_risk_retention.png) and [source data](runs/project_v1/risk_retention.csv) |
+| What does a missed interval look like? | [Annotated forecast](figures/etth1_interval_miss.png) and [subgroup counts](runs/project_v1/etth1_interval_miss_summary.json) |
+| Does anchoring improve accuracy? | [ETTh1 comparison](runs/anchor_v1/comparison_h1_h24_h96.csv), [ETTh2 replication](runs/etth2_v1/cross_dataset_comparison.csv) and [seed stability](runs/etth2_v1/stability_by_dataset.csv) |
+| How stable was training? | [Validation curves](figures/anchor_validation_curves.png) and [recorded training costs](runs/project_v1/model_cost.csv) |
 
-Quantiles q05/q50/q95 use softplus gaps to enforce ordering and minimize average pinball loss. The Gaussian head predicts mean and positive variance and minimizes `0.5*log(variance) + (y-mean)^2/(2*variance)`. Its omitted additive constant does not affect fitting. Parameter counts are 218,464 for quantiles and 181,504 for a single Gaussian.
+## Part C · Explain a missed interval
 
-An ensemble averages independent Gaussian predictive distributions. Its total variance is mean member variance plus variance of member means (denominator M); quantiles are obtained from the mixture CDF. Member disagreement is an epistemic-uncertainty proxy, not an exact Bayesian posterior.
+Start with the [annotated forecast](figures/etth1_interval_miss.png) and [case summary](runs/project_v1/etth1_interval_miss_summary.json). The three-member ensemble issued this forecast on March 5, 2018 at 03:00. Its 24-hour interval missed the observation on March 6 at 03:00. The [96-hour trajectories](runs/project_v1/etth1_interval_miss_forecasts.csv) contain the quantile, single Gaussian and three-member ensemble predictions for this same case in repetition 0.
 
-The relative anchor subtracts the latest OT from historical OT only and restores it to the output mean; load channels keep their training-based normalization. It adds no parameters. The output-only variant isolates historical centering from output restoration.
+To verify the frequency, use the [compressed forecast CSV](runs/project_v1/predictions_test_h1_h24_h96.csv.gz). Filter to `method=gaussian_ensemble_m3`, `repeat=0`, `horizon=24` and `regime=high`. Of 120 observations, 41 fell below the lower bound (`y_true < q05`) and none exceeded the upper bound (`y_true > q95`). The [per-run metrics](runs/project_v1/metrics_by_run.csv) and [report](results/forecast_evaluation.md#one-24-hour-miss) show how coverage varied across repetitions. The 71.5% in overview panel A averages all test origins across three repetitions.
 
-## Experimental design and results
+## Set up and rebuild from the saved models
 
-[ETTh1/ETTh2 data instructions](data/README.md): pinned snapshots, 17,420 hourly rows each; chronological 60/20/20 split; training-only mean/population-SD scaling. Complete 96h target windows remain within each split. Counts are 10,261 train and 3,389 validation/test windows per dataset.
+The recorded environment was Windows x86-64, Python 3.13.0, PyTorch 2.15.0 CPU and two threads. From the repository root in PowerShell, create the environment once if needed.
 
-Training uses AdamW (lr 0.001, batch 64, weight decay 0.0001, gradient clip 1), at most 40 epochs and patience 6. Checkpoints minimize validation mean 90% interval score across all 96 horizons. Reported metrics include MAE, coverage, width, pinball, interval score, retention and measured cost. Persistence and 24h seasonal naive are point baselines with no invented intervals.
-
-| Stage | Controlled comparison |
-|---|---|
-| [Original ETTh1](config_experiment.json) | Quantile seeds 0/3/6; Gaussian groups [0,1,2], [3,4,5], [6,7,8]; ensemble M=1/2/3 ablation |
-| [ETTh1 diagnostic](config_anchor.json) | Original/output-anchor/relative-anchor, paired seeds 0/3/6 and identical initial weights |
-| [ETTh2 replication](config_etth2.json) | Original/relative-anchor/persistence, same settings and seeds, refitted on ETTh2 |
-
-ETTh1 anchoring is **exploratory**, designed after viewing original test failures. ETTh2 uses the fixed design without further test-based tuning; it is not zero-shot weight transfer. The 27 recorded fits include three original-control replays and are not 27 independent repetitions. Each stochastic comparison has three repetitions.
-
-Test MAE, original OT units, mean ± training-seed SD:
-
-| Dataset | Horizon | Original Gaussian | Relative + anchor | Persistence |
-|---|---:|---:|---:|---:|
-| ETTh1 | 24h | 2.72 ± 0.17 | 1.97 ± 0.13 | 1.72 |
-| ETTh1 | 96h | 3.65 ± 0.24 | 2.84 ± 0.14 | 2.90 |
-| ETTh2 | 24h | 4.78 ± 0.23 | 4.42 ± 0.02 | 3.50 |
-| ETTh2 | 96h | 6.83 ± 0.40 | 6.96 ± 0.57 | 6.17 |
-
-At ETTh2 h=96, absolute signed bias improves in every seed, but MAE improves in only one. Bias correction does not guarantee improved accuracy. The original ETTh1 ensemble improves 96h interval score from 32.72 to 29.30 versus single Gaussian, while MAE changes from 3.65 to 3.68; it still undercovers.
-
-Key evidence: [original results](results/project_v1/main_results.csv), [all original run metrics](results/project_v1/metrics_by_run.csv), [retention](results/project_v1/risk_retention.csv), [cost](results/project_v1/model_cost.csv), [anchor ablation](results/anchor_v1/comparison_h1_h24_h96.csv), [cross-dataset results](results/etth2_v1/cross_dataset_comparison.csv), [paired seeds](results/etth2_v1/paired_seed_results.csv), and [stability counts](results/etth2_v1/stability_by_dataset.csv). Bootstrap sensitivity tables are retained for each stage. [Provenance](results/PROVENANCE.json) records copied-file hashes and portable protocol snapshots. CSVs are byte-identical exports of the completed experiments.
-
-## Reproduce
-
-Recorded environment: Python 3.12.14 / PyTorch 2.15.0 / macOS arm64 CPU / two threads. Other hardware may change numerical results and timing. Run from this repository root:
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python scripts/make_figures.py
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-The real ETTh2 snapshot test is skipped when its raw CSV is absent. Other tests use small fixtures. Plot regeneration uses the included CSVs and requires no raw data or weights.
+Run the [test suite](tests/) and rebuild using the two [verified datasets](data/README.md) and the saved checkpoints.
 
-Optional one-batch training/export check, then full experiments in dependency order:
-
-```bash
-.venv/bin/python run_smoke.py --download --output-dir runs/smoke
-.venv/bin/python run_experiment.py --download --output-dir runs/project_v1
-.venv/bin/python run_anchor_experiment.py --output-dir runs/anchor_v1
-.venv/bin/python run_etth2_experiment.py --download --output-dir runs/etth2_v1
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -q
+.\.venv\Scripts\python.exe -B scripts\rebuild.py
 ```
 
-Downloads require curl. Output directories must be new, or use `--resume` with matching frozen settings. Later experiments reference earlier protocols/checkpoints. Raw data and complete weights, logs and forecast arrays are excluded from this small submission; rerunning generates them under `data/` and `runs/`. Included `results/` are recorded evidence and are not automatically replaced by rerunning. The final written report is not included in this code package.
+The [rebuild script](scripts/rebuild.py) verifies dataset and checkpoint hashes and replays the evaluation in temporary storage. It checks all 16 exports, including the decompressed forecast CSV, and validates the selected epochs and stopping rules before publishing any changes. Missing exports are restored. An existing export that disagrees stops the rebuild. Training times, checkpoint selections and the written report stay intact. The report describes this specific run.
+
+For quick updates, [evaluate_etth1.py](scripts/evaluate_etth1.py) rebuilds the four-method comparison and seasonal scores. [make_figures.py](scripts/make_figures.py) rebuilds the charts and checks the saved validation scores.
+
+## Train from scratch in a separate directory
+
+The checkout includes the completed runs. To train independently, copy the code, configs and data into a new directory with no prior runs. Reuse the environment above. Different numerical environments can select different epochs.
+
+```powershell
+$python = (Resolve-Path .\.venv\Scripts\python.exe).Path
+$training = New-Item -ItemType Directory -Path ..\etth-training -ErrorAction Stop
+Copy-Item -Path data,forecasting,scripts,*.py,config*.json -Destination $training.FullName -Recurse
+Push-Location $training.FullName
+try {
+    foreach ($script in 'validate_data.py','run_experiment.py','run_anchor_experiment.py','run_etth2_experiment.py','scripts\rebuild.py') {
+        & $python -B $script
+        if ($LASTEXITCODE -ne 0) { throw "Failed to run $script" }
+    }
+} finally { Pop-Location }
+```
+
+The three stages run in order. The ETTh1 study fits 3 quantile and 9 Gaussian models. The anchor comparison fits 9 models, including 3 control replays. The ETTh2 replication fits 6 models from scratch. The later stages check the preceding protocols. Each stage writes raw experiment outputs to its own directory.
+
+## Project structure
+
+- `data/` contains the two hourly series and snapshot documentation.
+- `forecasting/` implements data preparation, model fitting, prediction and scoring. [run_smoke.py](run_smoke.py) supplies device selection to the primary trainer and remains part of its frozen source list.
+- `runs/` holds local model weights, training histories, selected validation predictions, evaluation tables and protocol checks.
+- `scripts/`, `results/` and `figures/` contain the rebuild tools, presentation tables, written interpretation and exhibits.
+- `tests/` contains unit tests and checks of the saved Part C evidence.
+
+The [support archive](archive/README.md) keeps the original team comparison separate. Training, rebuilds and figures use the active workflow.
 
 ## Limitations and references
 

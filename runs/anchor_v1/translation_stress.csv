@@ -1,0 +1,10 @@
+variant,seed,shift_raw_OT_units,max_shift_equivariance_error,max_variance_change,uses_future_labels,interpretation
+absolute,0,5.0,5.563368797302246,8.232233047485352,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+absolute,3,5.0,3.57694149017334,8.04849624633789,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+absolute,6,5.0,6.368341445922852,8.947927474975586,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+output_anchor,0,5.0,1.5783424377441406,7.323299407958984,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+output_anchor,3,5.0,1.3257112503051758,5.2574310302734375,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+output_anchor,6,5.0,1.1939010620117188,4.849458694458008,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+relative_anchor,0,5.0,2.86102294921875e-06,7.62939453125e-06,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+relative_anchor,3,5.0,1.9073486328125e-06,5.7220458984375e-06,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"
+relative_anchor,6,5.0,1.9073486328125e-06,8.58306884765625e-06,False,"Synthetic algebraic stress on validation histories, not real shifted-data accuracy"

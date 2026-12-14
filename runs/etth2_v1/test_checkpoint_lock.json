@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-12-13T22:40:44.095543+00:00",
+  "checkpoint_sha256": {
+    "fits\\absolute_s0\\best.pt": "3ad9544186e3204f2352302ba21cc24d80fd2c81631dca9cc90e3aeb875f38db",
+    "fits\\absolute_s3\\best.pt": "84d2f894bedf9fbace5776b7af49034856e845d037f96205e9bcdaf2a7a4f26e",
+    "fits\\absolute_s6\\best.pt": "a47da5a7f0d1ce76f1e5f78e5c6b73931259330b038e53260360df7f45c45e9b",
+    "fits\\relative_anchor_s0\\best.pt": "70b3e04575e3c693b3734998a23de38d7e5046a6e949a59df4390d7422e73864",
+    "fits\\relative_anchor_s3\\best.pt": "4535d9f507c870d08abd3a3dd768ea718fe7d0f9363ecbf0137868d24649916e",
+    "fits\\relative_anchor_s6\\best.pt": "eb81b6f7d191539bbda23dfbb6019c3c1affdd5cdf3e8e4dd67f3d90665e716a"
+  },
+  "dataset": "ETTh2"
+}

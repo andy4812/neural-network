@@ -1,8 +1,6 @@
-# Exact packages in the verified Python 3.12.14 / macOS arm64 environment.
-# This lock records the verified CPU experiment environment, not a CUDA deployment lock.
 contourpy==1.4.0
 cycler==0.12.1
-filelock==4.5.2
+filelock==4.5.3
 fonttools==4.69.1
 fsspec==2026.9.0
 Jinja2==3.1.6

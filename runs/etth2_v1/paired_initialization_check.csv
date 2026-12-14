@@ -1,0 +1,4 @@
+seed,identical_initial_weights_between_arms,same_seed_initialization_as_ETTh1,parameter_count
+0,True,True,181504
+3,True,True,181504
+6,True,True,181504

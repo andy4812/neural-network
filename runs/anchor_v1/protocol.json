@@ -1,0 +1,158 @@
+{
+  "created_utc": "2026-12-13T22:35:16.653452+00:00",
+  "experiment": {
+    "experiment_id": "last_value_anchor_v1",
+    "disclosure": "Exploratory follow-up designed after inspecting proposal_v1 test failures; this is not a fresh held-out confirmation.",
+    "reference_experiment": "runs/project_v1",
+    "variants": [
+      "absolute",
+      "output_anchor",
+      "relative_anchor"
+    ],
+    "preferred_variant_declared_before_training": "relative_anchor",
+    "seeds": [
+      0,
+      3,
+      6
+    ],
+    "report_horizons": [
+      1,
+      24,
+      96
+    ],
+    "primary_horizons": [
+      24,
+      96
+    ],
+    "primary_endpoints": [
+      "absolute_signed_bias",
+      "mae"
+    ],
+    "success_rule": "At BOTH h=24 and h=96, relative_anchor must reduce absolute signed bias and MAE vs absolute on validation; additionally report whether it beats persistence. Test results are descriptive replication on an already-inspected partition.",
+    "bootstrap_block_hours": [
+      96,
+      168
+    ],
+    "bootstrap_repeats": 500,
+    "analysis_seed": 20261213
+  },
+  "base_config": {
+    "protocol_version": "proposal_v1",
+    "model": {
+      "input_length": 96,
+      "n_features": 7,
+      "horizon": 96,
+      "patch_length": 16,
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 2,
+      "dim_feedforward": 256,
+      "dropout": 0.1,
+      "variance_floor": 1e-06
+    },
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 40,
+      "patience": 6,
+      "min_improvement": 1e-05,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_grad_norm": 1.0,
+      "checkpoint_metric": "validation_mean_interval_score_all_96_horizons_original_units",
+      "shuffle_train_windows": true,
+      "deterministic_algorithms": true
+    },
+    "data": {
+      "stride": 1,
+      "require_pinned_sha256": true,
+      "volatility_history_hours": 24,
+      "volatility_training_quantile": 0.8
+    },
+    "repetitions": [
+      {
+        "repeat": 0,
+        "quantile_seed": 0,
+        "gaussian_member_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "repeat": 1,
+        "quantile_seed": 3,
+        "gaussian_member_seeds": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "repeat": 2,
+        "quantile_seed": 6,
+        "gaussian_member_seeds": [
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "evaluation": {
+      "report_horizons": [
+        1,
+        24,
+        96
+      ],
+      "ensemble_sizes": [
+        2,
+        3
+      ],
+      "retained_fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "random_retention_repeats": 200,
+      "bootstrap_repeats": 500,
+      "bootstrap_block_hours": [
+        96,
+        168
+      ],
+      "analysis_seed": 2026,
+      "latency_batch_size": 64,
+      "latency_repeats": 20
+    }
+  },
+  "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "source_hashes": {
+    "forecasting/models.py": "0ee2451f9ca9c8f1ecbc4e9f95fadcf248f8c4d1d13b29ed6fcf504c4b43835f",
+    "forecasting/losses.py": "f3ae7a5dc9ebc1427f4994b760105f4bd3b76245356b11bb4b5922c5c8d04f9f",
+    "forecasting/data.py": "7a168d841eb8bb14895b8569c90ed903edf3b1aa701f48418b2209cbfe418c51",
+    "forecasting/windows.py": "a902bb4900b9188216bf9675a1e1f63c5ff701190a9c58b3cb527dcc4ef0649e",
+    "forecasting/training.py": "2197fc47af5f3ba52515891d941c47f9528f8a7fe55c92984233f02ee2c387fd",
+    "forecasting/export.py": "b4f565676ae713599383fc15baa6939a858860c136f6fa8e59e36f2e88c96190",
+    "forecasting/distributions.py": "9e980a0a0706216d19023e36d35a0cb42824fb17c2afb6f582e6f743c661ab93",
+    "forecasting/metrics.py": "d7ce4a3644b18271497a68b09b023db79d55f08877221307cca99063dfa090e7",
+    "forecasting/engine.py": "64f62b176c6042cf04718d4a6ea7484419574b23d57449d1cd54484cc84721fb",
+    "forecasting/artifacts.py": "4c8acbe6f60a67606347cf06977b1cf975d0a8d96b351fe4c00bc7a784626291",
+    "run_smoke.py": "667219b4c75404e4203680e022e7be31a047642b17b0a3004838a8ceefa74422",
+    "forecasting/anchor.py": "26b36fd2bd3f4daf8983ac89a49121f6c06c0b2b49e33c5dbae747082a2ab443",
+    "forecasting/anchor_training.py": "f74d36367f2d30b9ffd705e136695f4f2b8326a31fbe861a2b132c3d533e9252",
+    "run_anchor_experiment.py": "c80136411cf1893d948a7a78269fa1c03b33582cbf46ab463b01fc5b97f198e2"
+  },
+  "reference_checkpoint_hashes": {
+    "fits\\G_s0\\best.pt": "07180791b7297144ab3e8145731249048e813f1a5fc8bb6a7ce9b0afe5721ea8",
+    "fits\\G_s3\\best.pt": "bdf6c71862f48f73bcdf56255099a681546ce24b0f17f2a5b1e3308d890a3821",
+    "fits\\G_s6\\best.pt": "e9ec9546fedd97906bb91a0815d75c71faf7ef55ea0c48bd5a37954765aeb484"
+  },
+  "reference_protocol_sha256": "8038b8631b970c51dd2b38ea7c985cfef1d8138140dc334d031f6f41744160fb",
+  "python_version": "3.13.0",
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "cpu_threads": 2,
+  "design": "Paired initial weights and batch shuffles; same Gaussian NLL, architecture, budget and validation checkpoint rule",
+  "exploratory_post_test": true,
+  "test_policy": "All nine fits and original-control validation replay must pass before new test inference"
+}

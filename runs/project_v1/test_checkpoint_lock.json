@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-12-13T22:25:24.891211+00:00",
+  "checkpoint_sha256": {
+    "fits\\G_s0\\best.pt": "07180791b7297144ab3e8145731249048e813f1a5fc8bb6a7ce9b0afe5721ea8",
+    "fits\\G_s1\\best.pt": "3e1ef8e0c553624c545c0d8e0c139633ebe84a14d4efbae2947973859f14e790",
+    "fits\\G_s2\\best.pt": "619bb8d8b0e203b433be8d0c3b0ce01dd1c5e50e7c99e36517c49c47d8a551c8",
+    "fits\\G_s3\\best.pt": "bdf6c71862f48f73bcdf56255099a681546ce24b0f17f2a5b1e3308d890a3821",
+    "fits\\G_s4\\best.pt": "eb60a9d5ddfd88abe1498d9996f0b9744b3fc81b9630bea9209c455bf5e89fdb",
+    "fits\\G_s5\\best.pt": "985dc75776fbb48aaca289b9eceeae3321415164acab955c35547ae127faf5bc",
+    "fits\\G_s6\\best.pt": "e9ec9546fedd97906bb91a0815d75c71faf7ef55ea0c48bd5a37954765aeb484",
+    "fits\\G_s7\\best.pt": "6fa321c63d0093a4330bb5437c14f7299b1f44278e5960c3f3a6bb52c375193b",
+    "fits\\G_s8\\best.pt": "fd513b36bb0926bdef8cc3d23da7a0a74994464138e6ee546e083d823d86f412",
+    "fits\\Q_s0\\best.pt": "0ce8f5b119627c36f8ecccb6b93fd0436d1957dec52e3040d00bac65d5b41320",
+    "fits\\Q_s3\\best.pt": "124ccd8356032e929c5f1b93e3ce496e5d9a2275e35cdaaf81ee6aff51f232bc",
+    "fits\\Q_s6\\best.pt": "cbb12fca143e58b64250cc48a3cf4f52ccc74921ab4203ba494cb46964d0ef97"
+  }
+}

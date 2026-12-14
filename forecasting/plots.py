@@ -171,4 +171,4 @@ def make_figures(output, data, config, summary, retention, variants, dataset, ca
     fig.tight_layout()
     save(fig, "illustrative_forecast")
     from .artifacts import write_csv
-    write_csv(output/"illustrative_forecast.csv", example_rows)
+    write_csv(output/"etth1_interval_miss_forecasts.csv", example_rows)

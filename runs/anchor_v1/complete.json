@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "exploratory_post_test": true,
+  "fresh_holdout_confirmation": false,
+  "models_trained": 9,
+  "paired_seeds": [
+    0,
+    3,
+    6
+  ],
+  "test_origins": 3389,
+  "csv_rows": 101670,
+  "all_original_controls_reproduced": true,
+  "all_variants_same_parameter_count": true,
+  "only_validation_selected_checkpoints": true,
+  "preferred_variant_fixed_in_protocol": "relative_anchor",
+  "analysis_source_sha256": "bd57be3a14c05c121efdc91c484c21c2ee64c5c142639a9669da3e00e7cdfe0f"
+}

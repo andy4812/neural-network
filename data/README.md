@@ -9,8 +9,10 @@ https://github.com/zhouhaoyi/ETDataset, pinned to commit
 | ETTh1.csv | f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066 |
 | ETTh2.csv | a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b |
 
-Raw CSVs are not included. `run_experiment.py --download` downloads and validates ETTh1;
-`run_etth2_experiment.py --download` does the same for ETTh2. Downloads require curl.
+Both CSVs are present in this workspace. To restore missing files, run
+`run_experiment.py --download` for ETTh1 or `run_etth2_experiment.py --download`
+for ETTh2 in the experiment order documented in the [project guide](../README.md).
+Downloads require curl. Both files are verified against the hashes above.
 Each has 17,420 hours and features HUFL, HULL, MUFL, MULL, LUFL, LULL, OT.
 The custom chronological split is 60/20/20, with train-only population-SD scaling.
 History and forecast length are 96; a complete target window stays within its split,

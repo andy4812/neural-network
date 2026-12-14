@@ -1,0 +1,197 @@
+{
+  "source_url": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/11ab373cf9c9f5be7698e219a5a170e1b1c8a930/ETT-small/ETTh2.csv",
+  "source_commit": "11ab373cf9c9f5be7698e219a5a170e1b1c8a930",
+  "csv_path": "C:\\Users\\Tianyu\\eclipse-workspace\\neural-net-5310\\neural-network\\data\\ETTh2.csv",
+  "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "rows": 17420,
+  "feature_order": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "target": "OT",
+  "feature_mean": [
+    40.86527633666992,
+    12.028797149658203,
+    46.07975769042969,
+    10.619257926940918,
+    0.006858112756162882,
+    -2.1609809398651123,
+    29.17795753479004
+  ],
+  "feature_std": [
+    9.958342552185059,
+    4.333438873291016,
+    15.631775856018066,
+    2.8793582916259766,
+    5.215094089508057,
+    7.722465991973877,
+    11.975976943969727
+  ],
+  "scaler_fit": "training_timestamps_only",
+  "std_correction": 0,
+  "splits": {
+    "train": {
+      "start_row_inclusive": 0,
+      "end_row_exclusive": 10452,
+      "first_timestamp": "2016-07-01 00:00:00",
+      "last_timestamp": "2017-09-09 11:00:00"
+    },
+    "validation": {
+      "start_row_inclusive": 10452,
+      "end_row_exclusive": 13936,
+      "first_timestamp": "2017-09-09 12:00:00",
+      "last_timestamp": "2018-02-01 15:00:00"
+    },
+    "test": {
+      "start_row_inclusive": 13936,
+      "end_row_exclusive": 17420,
+      "first_timestamp": "2018-02-01 16:00:00",
+      "last_timestamp": "2018-06-26 19:00:00"
+    }
+  },
+  "dataset": "ETTh2",
+  "expected_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "status": "passed",
+  "pinned_sha256_match": true,
+  "schema": [
+    "date",
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "missing_cells": 0,
+  "nonfinite_values": 0,
+  "duplicate_timestamps": 0,
+  "nonhourly_intervals": 0,
+  "cleaning": "none; no interpolation, sorting, clipping or row removal",
+  "feature_summary": {
+    "HUFL": {
+      "min": 0.0,
+      "max": 107.89299774169922,
+      "zero_count": 58,
+      "negative_count": 0
+    },
+    "HULL": {
+      "min": -18.68000030517578,
+      "max": 36.43899917602539,
+      "zero_count": 3836,
+      "negative_count": 200
+    },
+    "MUFL": {
+      "min": 11.204999923706055,
+      "max": 93.2300033569336,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "MULL": {
+      "min": -6.593999862670898,
+      "max": 28.736000061035156,
+      "zero_count": 1067,
+      "negative_count": 299
+    },
+    "LUFL": {
+      "min": -14.350000381469727,
+      "max": 17.218000411987305,
+      "zero_count": 1188,
+      "negative_count": 9707
+    },
+    "LULL": {
+      "min": -31.461999893188477,
+      "max": 2.931999921798706,
+      "zero_count": 5792,
+      "negative_count": 8960
+    },
+    "OT": {
+      "min": -2.6465001106262207,
+      "max": 58.87699890136719,
+      "zero_count": 1,
+      "negative_count": 17
+    }
+  },
+  "window_spec": {
+    "input_length": 96,
+    "horizon": 96,
+    "stride": 1
+  },
+  "volatility": {
+    "history_hours": 24,
+    "differences_per_origin": 23,
+    "ddof": 0,
+    "training_quantile": 0.8,
+    "threshold": 1.5691751300048171,
+    "fit_origins": "training_forecast_origins_only",
+    "high_rule": "historical_volatility > threshold"
+  },
+  "window_audits": {
+    "train": {
+      "count": 10261,
+      "first_origin_row": 95,
+      "last_origin_row": 10355,
+      "first_input_start": "2016-07-01 00:00:00",
+      "first_origin": "2016-07-04 23:00:00",
+      "first_target": "2016-07-05 00:00:00",
+      "last_target": "2017-09-09 11:00:00",
+      "regime_counts": {
+        "ordinary": 8209,
+        "high": 2052
+      },
+      "checks": {
+        "all_histories_nonnegative": true,
+        "all_target_starts_in_split": true,
+        "all_target_ends_in_split": true,
+        "unique_sorted_origins": true
+      }
+    },
+    "validation": {
+      "count": 3389,
+      "first_origin_row": 10451,
+      "last_origin_row": 13839,
+      "first_input_start": "2017-09-05 12:00:00",
+      "first_origin": "2017-09-09 11:00:00",
+      "first_target": "2017-09-09 12:00:00",
+      "last_target": "2018-02-01 15:00:00",
+      "regime_counts": {
+        "ordinary": 2717,
+        "high": 672
+      },
+      "checks": {
+        "all_histories_nonnegative": true,
+        "all_target_starts_in_split": true,
+        "all_target_ends_in_split": true,
+        "unique_sorted_origins": true
+      }
+    },
+    "test": {
+      "count": 3389,
+      "first_origin_row": 13935,
+      "last_origin_row": 17323,
+      "first_input_start": "2018-01-28 16:00:00",
+      "first_origin": "2018-02-01 15:00:00",
+      "first_target": "2018-02-01 16:00:00",
+      "last_target": "2018-06-26 19:00:00",
+      "regime_counts": {
+        "ordinary": 2329,
+        "high": 1060
+      },
+      "checks": {
+        "all_histories_nonnegative": true,
+        "all_target_starts_in_split": true,
+        "all_target_ends_in_split": true,
+        "unique_sorted_origins": true
+      }
+    }
+  },
+  "target_split_overlap": false,
+  "within_split_windows_overlap": true,
+  "test_used_for_model_selection": false,
+  "dataset_identity_verified": true
+}

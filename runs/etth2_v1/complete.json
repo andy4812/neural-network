@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "dataset": "ETTh2",
+  "trained_models": 6,
+  "paired_seeds": [
+    0,
+    3,
+    6
+  ],
+  "test_origins": 3389,
+  "csv_rows": 71169,
+  "same_model_and_training_config_as_ETTh1": true,
+  "ETTh1_weights_transferred": false,
+  "scaler_fit": "ETTh2_training_only",
+  "ETTh2_test_used_for_design_or_selection": false,
+  "strict_stability_rule_met_on_ETTh2": false,
+  "strict_stability_rule_met_on_both_datasets": false,
+  "stability_details": [
+    {
+      "dataset": "ETTh1",
+      "split": "test",
+      "horizon": 24,
+      "paired_seeds": 3,
+      "mae_improved_seeds": 3,
+      "absolute_bias_improved_seeds": 2,
+      "both_improved_seeds": 2,
+      "beats_persistence_mae_seeds": 0,
+      "strict_stability_at_horizon": false
+    },
+    {
+      "dataset": "ETTh1",
+      "split": "test",
+      "horizon": 96,
+      "paired_seeds": 3,
+      "mae_improved_seeds": 3,
+      "absolute_bias_improved_seeds": 3,
+      "both_improved_seeds": 3,
+      "beats_persistence_mae_seeds": 2,
+      "strict_stability_at_horizon": true
+    },
+    {
+      "dataset": "ETTh2",
+      "split": "test",
+      "horizon": 24,
+      "paired_seeds": 3,
+      "mae_improved_seeds": 3,
+      "absolute_bias_improved_seeds": 3,
+      "both_improved_seeds": 3,
+      "beats_persistence_mae_seeds": 0,
+      "strict_stability_at_horizon": true
+    },
+    {
+      "dataset": "ETTh2",
+      "split": "test",
+      "horizon": 96,
+      "paired_seeds": 3,
+      "mae_improved_seeds": 1,
+      "absolute_bias_improved_seeds": 3,
+      "both_improved_seeds": 1,
+      "beats_persistence_mae_seeds": 0,
+      "strict_stability_at_horizon": false
+    }
+  ],
+  "analysis_source_sha256": "02ae6e8123db251ca485c3a46842db8e58ade7b1233000c00d56c9f7434278ef",
+  "limitations": [
+    "Retrained separately on each dataset, not zero-shot transfer",
+    "ETTh1 inspired model design; ETTh2 is a second-dataset replication",
+    "Two ETT records may share calendar/environmental effects; not universal independent-domain evidence",
+    "Seed SD is not a future-data confidence interval; time-block intervals condition on these fits"
+  ]
+}

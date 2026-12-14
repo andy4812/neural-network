@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": {
+    "fits\\absolute_s0\\best.pt": "405c3dd09e230bd759f90faea8bb20a9727d7e66fb1fe4e8c2d5c0019df363b8",
+    "fits\\absolute_s3\\best.pt": "d90f550340a6e019169e0aff2c70cc159f6ed373ab5f409d6c70da749985a971",
+    "fits\\absolute_s6\\best.pt": "b0a2f5fe1117b8a666984aabb0b1c2048127105242ede4656377ae5e0ef349c8",
+    "fits\\output_anchor_s0\\best.pt": "b5e32892a878220420a55fe75fa554a6988b4b4d6bb1618d199797fc36610ab2",
+    "fits\\output_anchor_s3\\best.pt": "6f5965fcc0b91512ab1b4fc8e14989be50c57c199762e98bbceb229c2506f2e7",
+    "fits\\output_anchor_s6\\best.pt": "e6aab623538d50088e36addcb8b58f4483a8a3ecb0c890d0d6e657b757a47527",
+    "fits\\relative_anchor_s0\\best.pt": "ab578956da60be5f78125e8c0003c7118dddb790775cde19ce192fd2e5dd91d8",
+    "fits\\relative_anchor_s3\\best.pt": "2e4a0f44cfb900ac5694d40a52e9b69d250f5e0e3330c718a3f5a8bfda760c1b",
+    "fits\\relative_anchor_s6\\best.pt": "9f2f3995f5451e6fd71919d4bc7f1a149c541236b35ad119bcf9a2c5c9953234"
+  },
+  "exploratory_reused_test_partition": true
+}

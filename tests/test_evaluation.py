@@ -12,7 +12,7 @@ import torch
 from forecasting.data import ETTh1Data
 from forecasting.evaluation import evaluate_experiment
 from forecasting.training import fit_model
-from test_pipeline import fixture_csv
+from tests.test_pipeline import fixture_csv
 
 
 class EvaluationTests(unittest.TestCase):
@@ -63,7 +63,7 @@ class EvaluationTests(unittest.TestCase):
                                 and r["point_forecast"] != "" for r in baseline_predictions))
             self.assertTrue((output/"tables/main_results.tex").exists())
             self.assertTrue((output/"figures/risk_retention.pdf").exists())
-            self.assertTrue((output/"case_study.json").exists())
+            self.assertTrue((output/"etth1_interval_miss_summary.json").exists())
             # A completed evaluation is kept rather than silently recomputed/replaced.
             previous = (output/"evaluation_complete.json").read_bytes()
             evaluate_experiment(output, data, config, device)
