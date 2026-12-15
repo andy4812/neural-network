@@ -1,0 +1,46 @@
+\section{Failure Analysis and Conclusion}
+\label{sec:discussion}
+\subsection{Performance During Volatile Periods}
+At a 24-hour lead on ETTh1, the three-member Gaussian ensemble tended to overpredict oil temperature across the test set. The mean signed error (forecast median minus observation) ranged from 1.44 to 2.11 across runs. Of the observations outside the central 90\% interval, 86.0\% to 99.7\% fell below its lower endpoint.
+
+To test whether recent volatility could flag these failures, we computed the population standard deviation of the 23 hourly changes in the last 24 observations at each forecast origin. We classified an origin as highly volatile if this value exceeded the 80th percentile across training origins (1.22524). Only 120 of 3,389 test origins (3.5\%) met this criterion.
+
+\begin{table}[!ht]
+\centering
+\caption{Three-member ensemble at 24 hours on ETTh1. Each run evaluates 120 high-volatility and 3,269 ordinary origins. MAE uses the forecast median.}
+\label{tab:cvol}
+\small
+\begin{tabular}{crrrrr}
+\toprule
+& & \multicolumn{2}{c}{Coverage (\%)} & \multicolumn{2}{c}{MAE}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Run & High-volatility misses & High & Ordinary & High & Ordinary\\
+\midrule
+0 & 41/120 & 65.8 & 70.8 & 2.73 & 2.81\\
+1 & 30/120 & 75.0 & 69.3 & 2.43 & 2.58\\
+2 & 24/120 & 80.0 & 74.2 & 2.71 & 2.75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the high-volatility group, 20.0\% to 34.2\% of observations fell below the predicted fifth percentile, and none exceeded the 95th percentile. Yet only run 0 had lower coverage in this group than in the ordinary group (Table~\ref{tab:cvol}). The median forecast also had slightly lower MAE in the high-volatility group in every run. This volatility threshold did not consistently identify forecasts with a higher miss rate.
+
+Matching by issue time, we found that 45 of the 120 high-volatility origins missed in at least one run. The 19 origins that missed in all three runs formed just two stretches in 2018: March 5 from 03:00 to 18:00 and May 17 from 18:00 to 20:00. Adjacent forecasts share much of their input history, and each run uses the same targets. The 19 repeated misses therefore provide limited evidence about how often such episodes recur.
+
+\ifdefined\standalonecase\clearpage\fi
+\subsection{An Illustrative Forecast}
+We selected the first high-volatility miss at 24 hours in run 0, which began the March 5 stretch. This selection illustrates a known failure. Table~\ref{tab:cvol} gives its subgroup context. At 03:00, the observed oil temperature was 2.251. The seasonal forecast repeated that value for the same hour the next day, missing the observation of 1.899 by just 0.352. The ensemble predicted a rise to 6.49, overestimating the observed value by 4.59 (Figure~\ref{fig:cmiss}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{case24.pdf}
+\caption{ETTh1, March 5, 2018 at 03:00, run 0. (A) The ensemble gives a separate 90\% interval at each lead. (B) At 24 hours the dots mark medians and the bars span the fifth to 95th percentiles for three forecasting methods.}
+\label{fig:cmiss}
+\end{figure}
+
+The single Gaussian in run 0 is the first ensemble member (seed 0). Adding two members widened the interval from 6.10 to 8.41. The upper endpoint rose from 9.03 to 11.42, while the lower endpoint also rose, from 2.93 to 3.00. The wider interval extended upward and left the observation 1.11 units below its lower endpoint. The observation fell below the ensemble interval in every run, although the single Gaussian covered it in run 2.
+
+\subsection{Conclusions and Limitations}
+Of the three leads tested, only the one-hour forecasts benefited from retaining the narrowest 20\% of ensemble intervals. Across runs, this rule reduced MAE from 0.89 to 0.70 relative to expected random retention (the full-sample MAE). At 24 and 96 hours it increased MAE in every run, from 2.71 to 3.91 and from 3.68 to 4.73 on average. At 24 hours, coverage among the 678 retained forecasts per run averaged 41.3\%, compared with 71.5\% overall. Narrow intervals alone were a poor basis for accepting longer-range predictions.
+
+Mean oil temperature fell from 17.3 in training to 7.7 in testing. This shift could contribute to overprediction, but the experiment cannot separate its effect from that of the shared architecture or training procedure. The ETTh2 comparison tested anchoring with single Gaussian models. Testing the selection rule and both tails on another period remains an open question.
