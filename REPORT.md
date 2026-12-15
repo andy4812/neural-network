@@ -2,6 +2,10 @@
 
 **ENM 5310 final project · Forecasting oil temperature in electrical transformers**
 
+Tianyu Chen, Fanqing Cong, and Jim Zhang
+
+[Link to Project Repository](https://github.com/andy4812/neural-network)
+
 <a id="sec:introduction"></a>
 
 ## 1. Introduction
@@ -260,11 +264,15 @@ We chose this forecast because we knew it had missed. Its width was near the mid
 
 ### Conclusions and limitations
 
-**At one hour, the narrowest intervals helped identify more accurate forecasts. At 24 and 96 hours, they selected forecasts with larger errors.** For an operator deciding which predictions to review, the practical implication is to evaluate the selection rule separately at each lead. A better average interval score, as we observed with larger ensembles, does not guarantee that the narrowest intervals identify the smallest errors.
+**Narrow intervals identified more accurate oil temperature forecasts only one hour ahead.** All three neural methods showed the same reversal on ETTh1. At 24 and 96 hours, selecting the narrowest 20% of intervals yielded larger errors than selecting the same number of forecasts at random.
 
-Mean OT on ETTh1 fell from 17.3 in training to 7.7 in testing, and the ensemble often overpredicted at 24 hours. The shift in temperature may have contributed, but the study cannot separate its effect from the model architecture or training procedure. Overlapping windows, a single chronological split and three runs also limit how far we can generalize from these results.
+For the three-member ensemble, selecting by width reduced mean absolute error by about 21% at one hour but increased it by 44% at 24 hours and 28% at 96 hours. At 24 hours, the ensemble often predicted temperatures that were too high. Its nominal 90% intervals covered 71.5% of observations overall and just **41.3% in the narrowest fifth**.
 
-The ETTh2 follow-up tested anchoring in single Gaussian models. Whether the width-based selection rule transfers to another transformer remains open. A direct test would fix the rule before examining a new period, then measure MAE and the fractions of observations falling below and above the retained intervals at each lead.
+Adding ensemble members improved the average 96-hour interval score without making width a reliable guide to accuracy. At both longer horizons, repeating the previous day’s temperatures gave more accurate point forecasts than any of the three neural methods.
+
+Mean oil temperature fell from 17.3 during training to 7.7 during testing. This shift may have contributed to overprediction, though one test period cannot establish the cause. Predicting changes from the latest temperature improved the single Gaussian model at both longer horizons on ETTh1. On ETTh2, the gain held only at 24 hours. We tested the width-based selection rule on ETTh1 alone.
+
+**An operator should validate the review rule separately at each horizon before automating it.** Consider the ensemble’s day-ahead forecasts that the rule would have accepted automatically. In nearly six out of ten cases, the actual temperature fell outside the 90% prediction interval.
 
 ## References
 
