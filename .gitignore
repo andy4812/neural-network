@@ -25,3 +25,5 @@ Thumbs.db
 /runs/*/interrupted_attempts/
 /runs/*/figures/
 /runs/*/tables/
+/runs/*/fits/
+/runs/*/predictions/
